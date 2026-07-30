@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Video's Ampefiloha</title>
+  <link rel="stylesheet" href="includes/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span class="logo-brand">Mi Video's</span>
+        <span class="logo-sub">Ampefiloha</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="online-dot"></span>
+      <span class="online-label">ONLINE</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">JAILBREAK TOOL v2.0</div>
+    <h1 class="hero-title">Mi Video's <span class="accent">Ampefiloha</span></h1>
+    <p class="hero-sub">Jailbreak By Mi Video's Ampefiloha</p>
+    <div class="ua-box">
+      <h3 id="UA" class="ua-text">Running on:</h3>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP ROW -->
+    <div class="row-top">
+
+      <!-- Cover -->
+      <div class="card cover-card">
+        <div class="card-head">
+          <span class="ch-icon">◈</span>
+          <span class="ch-title">COVER</span>
+        </div>
+        <img src="includes/cat.jpg" alt="Cover" class="cover-img">
+        <div class="ready-badge">
+          <span class="ready-dot"></span>
+          READY
+        </div>
+      </div>
+
+      <!-- System Info -->
+      <div class="card info-card">
+        <div class="card-head">
+          <span class="ch-icon">⬡</span>
+          <span class="ch-title">SYSTEM INFORMATION</span>
+        </div>
+        <table class="info-table">
+          <tr><td class="ik">TOOL</td><td class="iv">Mi Video's Ampefiloha</td></tr>
+          <tr><td class="ik">VERSION</td><td class="iv">2.0.0</td></tr>
+          <tr><td class="ik">ENGINE</td><td class="iv">CSSFontFace UAF</td></tr>
+          <tr><td class="ik">TARGET</td><td class="iv accent">PS4 / PS5</td></tr>
+          <tr><td class="ik">AUTHOR</td><td class="iv">Mi Video's</td></tr>
+          <tr><td class="ik">METHOD</td><td class="iv">UAF / Double Free</td></tr>
+        </table>
+      </div>
+
+    </div><!-- /row-top -->
+
+    <!-- BOTTOM ROW -->
+    <div class="row-bottom">
+
+      <!-- Exploit -->
+      <div class="card exploit-card">
+        <div class="card-head">
+          <span class="ch-icon">⬡</span>
+          <span class="ch-title">EXPLOIT CHAIN</span>
+        </div>
+
+        <!-- form#kernel-options, #netctrl-exploit, #lapse-exploit -->
+        <form id="kernel-options" class="kex-grid">
+          <div class="kex-wrap">
+            <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+            <label for="netctrl-exploit" class="kex-card">
+              <span class="kex-name">NetCtrl</span>
+              <span class="kex-desc">Network Control Exploit</span>
+              <span class="kex-bar"></span>
+            </label>
+          </div>
+          <div class="kex-wrap">
+            <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+            <label for="lapse-exploit" class="kex-card">
+              <span class="kex-name">Lapse</span>
+              <span class="kex-desc">Memory Lapse Exploit</span>
+              <span class="kex-bar"></span>
+            </label>
+          </div>
+        </form>
+
+        <!-- #autoJbLabel, #autoJbInput -->
+        <div class="autojb-row">
+          <label for="autoJbInput" id="autoJbLabel" class="autojb-label">Auto Jailbreak</label>
+          <label class="toggle">
+            <input type="checkbox" class="mt-2" id="autoJbInput">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- #jeilbrek -->
+        <button id="jeilbrek" class="jb-btn">
+          ⬡ JAILBREAK
+        </button>
+
+      </div><!-- /exploit-card -->
+
+      <!-- Console — #console -->
+      <div class="card console-card">
+        <div class="card-head">
+          <span class="ch-icon">▶</span>
+          <span class="ch-title">TERMINAL OUTPUT</span>
+          <div class="term-dots">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+        </div>
+        <pre id="console">Ready. Awaiting execution...
+</pre>
+      </div>
+
+    </div><!-- /row-bottom -->
+
+  </main>
+
+  <!-- STATUS BAR -->
+  <div class="statusbar">
+    <span class="sb-dot"></span>Browser Compatible
+    <span class="sb-sep">|</span>
+    <span class="sb-dot blue"></span>WebKit Engine
+    <span class="sb-sep">|</span>
+    <span class="sb-dot pulse"></span>CSSFontFace UAF Active
+    <span class="sb-right">Mi Video's Ampefiloha © 2025</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-brand">Mi Video's Ampefiloha</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-tag">v2.0.0</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-tag">PS4 / PS5</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-copy">© 2025 All rights reserved</span>
+  </footer>
+
+  <script src="src/main.js"></script>
+  <script src="includes/script.js"></script>
+
+  <script>
+    (function(){
+      var c = document.getElementById('header-clock');
+      if(c) setInterval(function(){ c.textContent = new Date().toLocaleTimeString('en-US',{hour12:false}); }, 1000);
+    })();
+  </script>
+
+</body>
+</html>

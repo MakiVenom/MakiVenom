@@ -1,0 +1,564 @@
+/* =====================================================
+   Mi Video's Ampefiloha — Interface légère v2.0
+   Pas de blur, pas de fonts externes, animations min.
+   ===================================================== */
+
+/* ── TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:       #07101e;
+  --bg2:      #0b1a2e;
+  --card:     #0d1f38;
+  --border:   #1a3560;
+  --blue:     #0070d1;
+  --neon:     #00aaff;
+  --white:    #e8f0fb;
+  --dim:      #5a7fa8;
+  --dark:     #1e3558;
+  --green:    #22c55e;
+  --red:      #ef4444;
+  --yellow:   #f59e0b;
+  --mono:     'Courier New', Courier, monospace;
+  --sans:     -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --r:        10px;
+  --rs:       6px;
+}
+
+/* ── RESET ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── BASE ────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+/* ── KEYFRAMES (ultra léger) ─────────────────────────── */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── HEADER ──────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #050e1c;
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: var(--blue);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neon);
+  border: 2px solid var(--blue);
+  flex-shrink: 0;
+}
+
+.logo-brand {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.logo-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--neon);
+  text-transform: uppercase;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--dim);
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: dot-pulse 2s infinite;
+}
+
+.online-label { color: var(--green); }
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 48px 24px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid var(--blue);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--neon);
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(36px, 7vw, 70px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.accent { color: var(--neon); }
+
+.hero-sub {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.ua-box {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--rs);
+  max-width: 90%;
+}
+
+/* ID: UA */
+#UA {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dim);
+  word-break: break-all;
+  white-space: normal;
+  text-align: left;
+}
+
+/* ── MAIN ────────────────────────────────────────────── */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+/* TOP ROW */
+.row-top {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* BOTTOM ROW */
+.row-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ── CARD ────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ch-icon {
+  color: var(--neon);
+  font-size: 13px;
+}
+
+.ch-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--dim);
+  flex: 1;
+}
+
+/* Terminal dots */
+.term-dots {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.dot-r, .dot-y, .dot-g {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dot-r { background: var(--red); }
+.dot-y { background: var(--yellow); }
+.dot-g { background: var(--green); }
+
+/* ── COVER CARD ──────────────────────────────────────── */
+.cover-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--rs);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.ready-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 7px 12px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: var(--rs);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--green);
+}
+
+.ready-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: dot-pulse 1.8s infinite;
+}
+
+/* ── INFO TABLE ──────────────────────────────────────── */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table tr {
+  border-bottom: 1px solid var(--dark);
+}
+
+.info-table tr:last-child {
+  border-bottom: none;
+}
+
+.ik {
+  padding: 9px 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--dark);
+  text-transform: uppercase;
+  white-space: nowrap;
+  width: 90px;
+}
+
+.iv {
+  padding: 9px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--white);
+  text-align: right;
+}
+
+/* ── KERNEL CARDS ─────────────────────────────────────
+   form#kernel-options, #netctrl-exploit, #lapse-exploit */
+#kernel-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kex-wrap { position: relative; }
+
+.kex-wrap input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.kex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--rs);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.kex-card:hover {
+  border-color: var(--blue);
+  background: #0d2040;
+}
+
+.kex-wrap input[type="radio"]:checked + .kex-card {
+  border-color: var(--neon);
+  background: #0a2040;
+  color: var(--neon);
+}
+
+.kex-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: inherit;
+}
+
+.kex-desc {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+}
+
+.kex-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--neon);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.kex-wrap input[type="radio"]:checked + .kex-card .kex-bar {
+  transform: scaleX(1);
+}
+
+/* ── AUTO JAILBREAK
+   #autoJbLabel, #autoJbInput */
+.autojb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+#autoJbLabel {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Toggle */
+.toggle { position: relative; display: inline-block; cursor: pointer; }
+
+#autoJbInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0 !important;
+}
+
+.toggle-track {
+  display: block;
+  width: 46px;
+  height: 24px;
+  background: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--dim);
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#autoJbInput:checked ~ .toggle-track {
+  background: rgba(0, 170, 255, 0.2);
+  border-color: var(--neon);
+}
+
+/* The toggle thumb is inside .toggle-track not sibling — fix selector */
+.toggle input:checked + .toggle-track { background: rgba(0, 170, 255, 0.2); border-color: var(--neon); }
+.toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(22px); background: var(--neon); }
+
+input.mt-2 { margin: 0 !important; }
+
+/* ── JAILBREAK BUTTON — #jeilbrek ───────────────────── */
+#jeilbrek {
+  width: 100%;
+  padding: 18px;
+  background: var(--blue);
+  border: 1px solid var(--neon);
+  border-radius: var(--rs);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#jeilbrek:hover {
+  background: #0088f0;
+  border-color: #00ccff;
+}
+
+#jeilbrek:active {
+  background: #005ab0;
+}
+
+#jeilbrek:disabled {
+  background: #0d1f38;
+  border-color: var(--border);
+  color: var(--dark);
+  cursor: not-allowed;
+}
+
+/* ── CONSOLE — #console ─────────────────────────────── */
+#console {
+  background: #000000;
+  color: #00ff00;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 14px;
+  border-radius: var(--rs);
+  border: 1px solid rgba(0, 200, 0, 0.2);
+  height: 280px;
+  overflow-y: auto;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  display: block;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── STATUS BAR ──────────────────────────────────────── */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 28px;
+  background: #050e1c;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  flex-wrap: wrap;
+}
+
+.sb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+.sb-dot.blue { background: var(--neon); }
+
+.sb-dot.pulse {
+  background: var(--blue);
+  animation: dot-pulse 2s infinite;
+}
+
+.sb-sep { color: var(--dark); }
+
+.sb-right { margin-left: auto; }
+
+/* ── FOOTER ──────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 28px;
+  background: #050e1c;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.footer-brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--neon);
+}
+
+.footer-sep { color: var(--dark); }
+.footer-tag { color: var(--dim); }
+.footer-copy { color: var(--dark); }
+
+/* ── SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 50px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 860px) {
+  .row-top { grid-template-columns: 1fr; }
+  .row-bottom { grid-template-columns: 1fr; }
+  .hero { padding: 36px 16px 32px; }
+  .main { padding: 18px 16px 32px; }
+}
+
+@media (max-width: 480px) {
+  #kernel-options { grid-template-columns: 1fr; }
+  .hero-title { font-size: 34px; }
+  .header { padding: 12px 16px; }
+}
